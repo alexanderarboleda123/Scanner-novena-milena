@@ -188,8 +188,8 @@
     // =========================================================================
     // CONFIGURACIÓN DE GOOGLE FORMS
     // =========================================================================
-    const FORM_ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLSd39boR0mhOKQwYkN1QUkfr6ARg06fNEQ1kFvu1idZEzINwRw/formResponse";
-    const FORM_FIELD = "entry.2070087241";
+    const FORM_ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLSeDQsMJigDvL6EvNWePrsKRiN0FLulNBI5aTnhJ5N02pOKHQg/formResponse";
+    const FORM_FIELD = "entry.1517724188";
     const COOLDOWN_MS = 3000; // 3 segundos de enfriamiento para el mismo código
 
     // =========================================================================
@@ -400,7 +400,7 @@
       if (!rawText) return null;
       const text = String(rawText).trim();
 
-      // 1. Intentar extraer el parámetro entry.2070087241=XXX de una URL
+      // 1. Intentar extraer el parámetro entry.1517724188=XXX de una URL
       try {
         const url = new URL(text);
         const paramVal = url.searchParams.get(FORM_FIELD);
@@ -409,7 +409,7 @@
         }
       } catch (e) {
         // No es una URL estándar; probar con regex por si viene parcial
-        const match = text.match(/entry\.2070087241=([^&\s]+)/i);
+        const match = text.match(/entry\.1517724188=([^&\s]+)/i);
         if (match && match[1]) {
           return decodeURIComponent(match[1]).trim();
         }
